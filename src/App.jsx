@@ -1,44 +1,43 @@
-import React, { useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import {
-  decrement,
-  increaseByAmount,
-  increment,
-} from "./redux/features/counterSlice";
+// import React from 'react'
+// import { fetchPhotos, fetchVideos } from './api/media.api'
+
+// const App = () => {
+//   // function getPhoto(){
+//   //   fetchPhotos();
+//   // }
+//   return (
+//     <div className='h-screen w-full bg-gray-700 text-white'>
+      
+//       <button className='bg-green-400 px-4 py-2 m-5' onClick={async () => {
+//       const photo =  await fetchPhotos("dog");
+//       console.log(photo.results);
+//       }}>Get Photos</button>
+
+//       <button className='bg-green-400 px-4 py-2 m-5' onClick={async () => {
+//       const photo =  await fetchVideos("dog");
+//       console.log(photo.videos);
+//       }}>Get Videos</button>
+//     </div>
+//   )
+// }
+
+// export default App
+
+
+
+import React from 'react'
+import SearchBar from './components/SearchBar'
+import Tabs from './components/Tabs'
+import ResultGrid from './components/ResultGrid'
 
 const App = () => {
-  const dispatch = useDispatch();
-  const [num, setNum] = useState(5);
-  const count = useSelector((state) => state.counter.value);
-
   return (
-    <div>
-      <h1>{count}</h1>
-
-      <button
-        onClick={() => {
-          dispatch(increment());
-        }}
-      >
-        Increment
-      </button>
-      <button
-        onClick={() => {
-          dispatch(decrement());
-        }}
-      >
-        Decrement
-      </button>
-      <input type="number" value={num} onChange={(e) => setNum(e.target.value)} />
-      <button
-        onClick={() => {
-          dispatch(increaseByAmount(Number(num)));
-        }}
-      >
-        increaseByAmount
-      </button>
+    <div className='min-h-screen text-white w-full bg-gray-950'>
+      <SearchBar />
+      <Tabs />
+      <ResultGrid />
     </div>
-  );
-};
+  )
+}
 
-export default App;
+export default App
