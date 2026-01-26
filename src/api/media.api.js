@@ -17,9 +17,9 @@ export async function fetchPhotos(quary , per_page=10 , page=1) {
     return resp.data;
 }
 
-export async function  fetchVideos(query , per_page=10) {
+export async function  fetchVideos(query , per_page=10, page=1) {
     const resp = await axios.get("https://api.pexels.com/videos/search",{
-        params : {query : query, per_page: per_page},
+        params : {query : query, per_page: per_page, page: page},
         headers : {
             Authorization : PEXELS_KEY
         }

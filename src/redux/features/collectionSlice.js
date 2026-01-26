@@ -60,5 +60,6 @@ export const {
   removeCollection,
   clearCollection,
   addedToaster,
+  removeToster,
 } = collectionSlice.actions;
 export default collectionSlice.reducer;
