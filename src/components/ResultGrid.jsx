@@ -23,6 +23,7 @@ const ResultGrid = () => {
             title: item.alt_description,
             thumbNail: item.urls.small,
             src: item.urls.full,
+            url:item.links.html
           }));
         }
         if (activeTab === "videos") {
@@ -37,6 +38,7 @@ const ResultGrid = () => {
             // src: item.videos.url
            src: item.video_files[0]?.link || item.video_files[0]?.link,
             // src: item.videos[0].link || null,
+            url:item.url
           }));
         }
         console.log(data);
@@ -47,12 +49,12 @@ const ResultGrid = () => {
       }
     };
     getData();
-  }, [query, activeTab]);
+  }, [query, activeTab, dispatch]);
 
   if (error) return <h1>{error}</h1>;
   if (loading) return <h1>Loading...</h1>;
   return (
-    <div className="flex justify-center w-full flex-wrap gap-5 overflow-auto px-8 m-1">
+    <div className="flex  justify-center w-full flex-wrap gap-5 overflow-auto px-8 m-1">
       {results.map((item , idx) => {
         return <div key={idx} >
             <ResultCard item={item} />
