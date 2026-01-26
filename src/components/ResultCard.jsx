@@ -1,12 +1,15 @@
 import React, { useCallback } from "react";
+import { useDispatch } from "react-redux";
+import { addToCollcetion } from "../redux/features/collectionSlice";
+import { addedToaster } from "../redux/features/collectionSlice";
 
 const ResultCard = ({ item }) => {
+  const dispatch = useDispatch();
   const addToCollection =useCallback((item) => {
-    const oldData = JSON.parse(localStorage.getItem("collection")) || [];
-    const newData = [...oldData, item];
-
-    localStorage.setItem('collection' , JSON.stringify(newData));
-    console.log("added to collection", item); 
+    
+    dispatch(addToCollcetion(item))
+    dispatch(addedToaster());
+    console.log("added");
   },[]);
   return (
     <div className="relative w-[17vw] h-60 bg-white rounded-xl overflow-hidden shadow-lg hover:scale-105 transition-transform duration-300">

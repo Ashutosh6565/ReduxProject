@@ -32,14 +32,17 @@ import ResultGrid from './components/ResultGrid'
 import { Route, Routes } from 'react-router-dom'
 import HomePAge from './pages/HomePAge'
 import CollectionPage from './pages/CollectionPage'
-
+import Navbar from './components/Navbar'
+import { ToastContainer, toast } from 'react-toastify'
 const App = () => {
   return (
     <div className='min-h-screen text-white w-full bg-gray-950'>
+      <Navbar />
       <Routes >
         <Route path='/' element ={<HomePAge />} />
         <Route path='/collection' element = {<CollectionPage />} />
       </Routes>
+      <ToastContainer />
     </div>
   )
 }
